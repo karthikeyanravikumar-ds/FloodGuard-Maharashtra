@@ -5,6 +5,7 @@ Reuses all existing Python GIS, routing, tactical directives, and live data engi
 
 import json
 import math
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -14,8 +15,9 @@ from starlette.applications import Starlette
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 from starlette.requests import Request
-from starlette.responses import JSONResponse, Response
-from starlette.routing import Route
+from starlette.responses import FileResponse, JSONResponse, Response
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
 
 from src.ui.i18n import TRANSLATIONS
 from src.ui.gis_service import (
@@ -469,6 +471,16 @@ async def post_sos_dispatch(request: Request) -> JSONResponse:
     return JSONResponse({"status": "DISPATCHED", "receipt": entry, "offices": offices})
 
 
+DIST_DIR = Path(__file__).resolve().parent / "frontend" / "dist"
+
+
+async def spa_fallback(request: Request) -> Response:
+    index_file = DIST_DIR / "index.html"
+    if index_file.exists():
+        return FileResponse(index_file)
+    return JSONResponse({"status": "ok", "message": "API running. Build frontend/dist for bundled UI."})
+
+
 routes = [
     Route("/api/health", health, methods=["GET"]),
     Route("/api/i18n", get_i18n, methods=["GET"]),
@@ -484,6 +496,12 @@ routes = [
     Route("/api/sos", post_sos_dispatch, methods=["POST"]),
 ]
 
+if (DIST_DIR / "assets").exists():
+    routes.append(Mount("/assets", app=StaticFiles(directory=str(DIST_DIR / "assets")), name="assets"))
+
+routes.append(Route("/", spa_fallback, methods=["GET"]))
+routes.append(Route("/{full_path:path}", spa_fallback, methods=["GET"]))
+
 middleware = [
     Middleware(
         CORSMiddleware,
@@ -496,4 +514,5 @@ middleware = [
 app = Starlette(debug=False, routes=routes, middleware=middleware)
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run(app, host="0.0.0.0", port=port)

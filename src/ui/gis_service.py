@@ -43,10 +43,16 @@ VILLAGE_ALIASES = {
 @st.cache_data(show_spinner=False)
 def load_village_dataframe() -> pd.DataFrame:
     """Loads and standardizes the village AI/ML welfare prioritization tabular dataset."""
-    if not DATA_FILE.exists():
+    if DATA_FILE.exists():
+        df = pd.read_csv(DATA_FILE, low_memory=False)
+    elif GIS_PATHS["villages"].exists():
+        gdf = gpd.read_file(GIS_PATHS["villages"])
+        df = pd.DataFrame(gdf.drop(columns=["geometry"], errors="ignore"))
+    elif GIS_PATHS["villages_fallback"].exists():
+        gdf = gpd.read_file(GIS_PATHS["villages_fallback"])
+        df = pd.DataFrame(gdf.drop(columns=["geometry"], errors="ignore"))
+    else:
         return pd.DataFrame()
-    
-    df = pd.read_csv(DATA_FILE, low_memory=False)
     numeric_cols = [
         "vulnerability_score",
         "welfare_priority_score",

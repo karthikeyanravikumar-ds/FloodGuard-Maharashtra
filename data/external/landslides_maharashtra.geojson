@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "name": "landslides_maharashtra",
+  "metadata": {
+    "description": "Historical landslide inventory slot for Maharashtra (Chandrapur, Gadchiroli, Bhandara). Drop GSI Bhukosh or NASA GLC Point/Polygon GeoJSON features here.",
+    "crs": "EPSG:4326",
+    "expected_properties": ["event_id", "event_date", "location", "district", "trigger", "severity"]
+  },
+  "features": []
+}

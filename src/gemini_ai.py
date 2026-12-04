@@ -13,15 +13,16 @@ if ENV_FILE.exists():
 
 # Try Streamlit Secrets first (for Cloud), then fallback to environment variable (for Local)
 API_KEY = None
-if hasattr(st, "secrets") and "GEMINI_API_KEY" in st.secrets:
-    API_KEY = st.secrets["GEMINI_API_KEY"]
-else:
-    API_KEY = os.getenv("GEMINI_API_KEY")
+try:
+    if hasattr(st, "secrets") and "GEMINI_API_KEY" in st.secrets:
+        API_KEY = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    API_KEY = None
 
 if not API_KEY:
-    raise RuntimeError("GEMINI_API_KEY is not configured in .env or Streamlit Secrets.")
+    API_KEY = os.getenv("GEMINI_API_KEY")
 
-client = genai.Client(api_key=API_KEY)
+client = genai.Client(api_key=API_KEY) if API_KEY else None
 
 # =========================================================
 

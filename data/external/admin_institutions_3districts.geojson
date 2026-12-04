@@ -1,0 +1,149 @@
+{
+  "type": "FeatureCollection",
+  "name": "admin_institutions_3districts",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-BHA-01",
+        "name": "Bhandara District Collectorate & DDMA Control Room",
+        "category": "District Administration & DDMA",
+        "district": "Bhandara",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.6535, 21.1702] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-BHA-02",
+        "name": "Pauni Tehsil Office & Relief Hub",
+        "category": "Tehsil Administration",
+        "district": "Bhandara",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.6340, 20.7915] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-BHA-03",
+        "name": "Lakhani Tehsil Office & Civic Center",
+        "category": "Tehsil Administration",
+        "district": "Bhandara",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.8215, 21.0690] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-CHA-01",
+        "name": "Chandrapur District Collectorate & DDMA Control Room",
+        "category": "District Administration & DDMA",
+        "district": "Chandrapur",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.2961, 19.9615] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-CHA-02",
+        "name": "Sindewahi Tehsil Office & Relief Center",
+        "category": "Tehsil Administration",
+        "district": "Chandrapur",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.6580, 20.2890] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-CHA-03",
+        "name": "Nagbhid Tehsil Office & Institutional Hub",
+        "category": "Tehsil Administration",
+        "district": "Chandrapur",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.6690, 20.5765] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-CHA-04",
+        "name": "Saoli Tehsil Office & Emergency Desk",
+        "category": "Tehsil Administration",
+        "district": "Chandrapur",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.7905, 20.0815] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-CHA-05",
+        "name": "Rajura Sub-Divisional & Tehsil Office",
+        "category": "Sub-Divisional Office",
+        "district": "Chandrapur",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.3645, 19.7820] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-GAD-01",
+        "name": "Gadchiroli District Collectorate & DDMA Control Room",
+        "category": "District Administration & DDMA",
+        "district": "Gadchiroli",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0030, 20.1849] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-GAD-02",
+        "name": "Desaiganj (Wadsa) Municipal Council & Tehsil Office",
+        "category": "Municipal & Tehsil Office",
+        "district": "Gadchiroli",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.9655, 20.6160] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-GAD-03",
+        "name": "Armori Tehsil Office & Post/Relief Hub",
+        "category": "Tehsil Administration",
+        "district": "Gadchiroli",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.9685, 20.5040] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-GAD-04",
+        "name": "Chamorshi Tehsil Office & Relief Station",
+        "category": "Tehsil Administration",
+        "district": "Gadchiroli",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [79.8870, 19.9245] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "office_id": "ADM-GAD-05",
+        "name": "Aheri Sub-Divisional Office & Emergency Hub",
+        "category": "Sub-Divisional Office",
+        "district": "Gadchiroli",
+        "helpline": "1077"
+      },
+      "geometry": { "type": "Point", "coordinates": [80.0020, 19.4135] }
+    }
+  ]
+}

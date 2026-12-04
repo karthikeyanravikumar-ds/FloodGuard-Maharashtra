@@ -1,0 +1,470 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.6600279,
+          21.1619965
+        ]
+      },
+      "properties": {
+        "facility_id": "BHA-F001",
+        "facility_name": "District General Hospital, Bhandara",
+        "facility_type": "Healthcare",
+        "district": "Bhandara",
+        "taluka": "Bhandara",
+        "village_city": "Bhandara",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenGovernmentData / LatLong",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.82374,
+          21.07119
+        ]
+      },
+      "properties": {
+        "facility_id": "BHA-F002",
+        "facility_name": "Rural Hospital, Lakhani",
+        "facility_type": "Healthcare",
+        "district": "Bhandara",
+        "taluka": "Lakhani",
+        "village_city": "Lakhani",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.63662,
+          20.79325
+        ]
+      },
+      "properties": {
+        "facility_id": "BHA-F003",
+        "facility_name": "Rural Hospital, Pauni",
+        "facility_type": "Healthcare",
+        "district": "Bhandara",
+        "taluka": "Pauni",
+        "village_city": "Pauni",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.8414,
+          21.45512
+        ]
+      },
+      "properties": {
+        "facility_id": "BHA-F004",
+        "facility_name": "Rural Hospital, Sihora",
+        "facility_type": "Healthcare",
+        "district": "Bhandara",
+        "taluka": "Tumsar",
+        "village_city": "Sihora",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.67061,
+          20.578
+        ]
+      },
+      "properties": {
+        "facility_id": "CHA-F001",
+        "facility_name": "Rural Hospital, Nagbhid",
+        "facility_type": "Healthcare",
+        "district": "Chandrapur",
+        "taluka": "Nagbhid",
+        "village_city": "Nagbhid",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.66,
+          20.29056
+        ]
+      },
+      "properties": {
+        "facility_id": "CHA-F002",
+        "facility_name": "Rural Hospital, Sindewahi",
+        "facility_type": "Healthcare",
+        "district": "Chandrapur",
+        "taluka": "Sindewahi",
+        "village_city": "Sindewahi",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.79217,
+          20.08293
+        ]
+      },
+      "properties": {
+        "facility_id": "CHA-F003",
+        "facility_name": "Rural Hospital, Saoli",
+        "facility_type": "Healthcare",
+        "district": "Chandrapur",
+        "taluka": "Saoli",
+        "village_city": "Saoli",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.36598,
+          19.7835
+        ]
+      },
+      "properties": {
+        "facility_id": "CHA-F004",
+        "facility_name": "Rural Hospital, Rajura",
+        "facility_type": "Healthcare",
+        "district": "Chandrapur",
+        "taluka": "Rajura",
+        "village_city": "Rajura",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.67754,
+          19.71312
+        ]
+      },
+      "properties": {
+        "facility_id": "CHA-F005",
+        "facility_name": "Rural Hospital, Gondpipari",
+        "facility_type": "Healthcare",
+        "district": "Chandrapur",
+        "taluka": "Gondpipari",
+        "village_city": "Gondpipari",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.96354,
+          20.61438
+        ]
+      },
+      "properties": {
+        "facility_id": "GAD-F001",
+        "facility_name": "Rural Hospital Wadsa",
+        "facility_type": "Healthcare",
+        "district": "Gadchiroli",
+        "taluka": "Desaiganj",
+        "village_city": "Desaiganj (Wadsa)",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.48128,
+          20.72111
+        ]
+      },
+      "properties": {
+        "facility_id": "GAD-F002",
+        "facility_name": "Rural Hospital, Korchi",
+        "facility_type": "Healthcare",
+        "district": "Gadchiroli",
+        "taluka": "Korchi",
+        "village_city": "Korchi",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.88881,
+          19.92573
+        ]
+      },
+      "properties": {
+        "facility_id": "GAD-F003",
+        "facility_name": "Rural Hospital, Chamorshi",
+        "facility_type": "Healthcare",
+        "district": "Gadchiroli",
+        "taluka": "Chamorshi",
+        "village_city": "Chamorshi",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.22938,
+          19.60268
+        ]
+      },
+      "properties": {
+        "facility_id": "GAD-F004",
+        "facility_name": "Rural Hospital, Etapalli",
+        "facility_type": "Healthcare",
+        "district": "Gadchiroli",
+        "taluka": "Etapalli",
+        "village_city": "Etapalli",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.00379,
+          19.41481
+        ]
+      },
+      "properties": {
+        "facility_id": "GAD-F005",
+        "facility_name": "SDH Aheri",
+        "facility_type": "Healthcare",
+        "district": "Gadchiroli",
+        "taluka": "Aheri",
+        "village_city": "Aheri",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          79.80306,
+          19.67974
+        ]
+      },
+      "properties": {
+        "facility_id": "GAD-F006",
+        "facility_name": "Rural Hospital, Asti",
+        "facility_type": "Healthcare",
+        "district": "Gadchiroli",
+        "taluka": "Chamorshi",
+        "village_city": "Asti",
+        "shelter_candidate": "NO",
+        "facility_role": "Emergency healthcare support",
+        "status": "EXISTING",
+        "source": "OpenStreetMap / Mapcarta",
+        "verification_status": "SOURCE_VERIFIED",
+        "food_support_status": "TO_VERIFY",
+        "water_available": "TO_VERIFY",
+        "kitchen_or_food_service": "TO_VERIFY",
+        "capacity": null,
+        "current_availability": "UNKNOWN",
+        "flood_exposure": "TO_CALCULATE",
+        "road_accessibility": "TO_CALCULATE",
+        "river_distance_km": null
+      }
+    }
+  ]
+}

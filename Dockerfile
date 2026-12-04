@@ -26,5 +26,8 @@ COPY src/ ./src/
 COPY data/ ./data/
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
+# Pre-build flood-aware routing graph cache for instant startup
+RUN python -c "from src.flood_route_engine import get_shared_routing_graph; get_shared_routing_graph('SOFT_PENALTY')"
+
 EXPOSE 8000
 CMD ["sh", "-c", "uvicorn api_server:app --host 0.0.0.0 --port ${PORT:-8000}"]

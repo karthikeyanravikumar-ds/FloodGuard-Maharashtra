@@ -19,6 +19,7 @@ Key Features:
 
 import sys
 import math
+import pickle
 import threading
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple, Union
@@ -31,7 +32,6 @@ if str(BASE_DIR) not in sys.path:
 import geopandas as gpd
 import networkx as nx
 from shapely.geometry import LineString, Point, MultiLineString
-from shapely.prepared import prep
 
 # ============================================================
 # PROJECT PATHS
@@ -201,17 +201,8 @@ def get_river_risk(edge_geometry: LineString, river_union: Any) -> Dict[str, Any
 def build_graph(avoidance_mode: str = DEFAULT_AVOIDANCE_MODE) -> nx.Graph:
     """
     Constructs a topological network graph from road features.
-    Uses prepared spatial buffers for fast, exact metric flood/river hazard classification.
     """
     roads, flood_union, river_union, river_buffer_250 = prepare_layers()
-
-    # Pre-compute prepared buffers for O(log N) spatial predicates instead of 56k raw .distance() calls
-    prep_flood = prep(flood_union) if (flood_union is not None and not flood_union.is_empty) else None
-    prep_flood_500 = prep(flood_union.buffer(FLOOD_NEAR_DISTANCE_M)) if prep_flood else None
-    prep_flood_1000 = prep(flood_union.buffer(FLOOD_CAUTION_DISTANCE_M)) if prep_flood else None
-
-    prep_river_250 = prep(river_buffer_250) if (river_buffer_250 is not None and not river_buffer_250.is_empty) else None
-    prep_river_750 = prep(river_union.buffer(RIVER_MODERATE_DISTANCE_M)) if (river_union is not None and not river_union.is_empty) else None
 
     graph = nx.Graph()
     graph.graph["flood_union"] = flood_union
@@ -242,32 +233,13 @@ def build_graph(avoidance_mode: str = DEFAULT_AVOIDANCE_MODE) -> nx.Graph:
                 edge_geometry = LineString([p1, p2])
                 distance_km = edge_geometry.length / 1000.0
 
-                # Fast exact flood classification via prepared geometries
-                if prep_flood is None:
-                    f_status, f_dist, f_penalty, f_intersects = "NO_DATA", None, 0.0, False
-                elif prep_flood.intersects(edge_geometry):
-                    f_status, f_dist, f_penalty, f_intersects = "FLOOD_EXPOSED", 0.0, 100.0, True
-                elif prep_flood_500.intersects(edge_geometry):
-                    f_status, f_dist, f_penalty, f_intersects = "HIGH", FLOOD_NEAR_DISTANCE_M, 5.0, False
-                elif prep_flood_1000.intersects(edge_geometry):
-                    f_status, f_dist, f_penalty, f_intersects = "MODERATE", FLOOD_CAUTION_DISTANCE_M, 2.0, False
-                else:
-                    f_status, f_dist, f_penalty, f_intersects = "LOW", FLOOD_CAUTION_DISTANCE_M + 1.0, 0.0, False
+                flood = get_flood_risk(edge_geometry, flood_union)
+                river = get_river_risk(edge_geometry, river_union)
 
-                if hard_avoid and f_intersects:
+                if hard_avoid and flood["intersects"]:
                     continue
 
-                # Fast exact river classification via prepared geometries
-                if prep_river_250 is None and prep_river_750 is None:
-                    r_status, r_dist, r_penalty = "NO_DATA", None, 0.0
-                elif prep_river_250 and prep_river_250.intersects(edge_geometry):
-                    r_status, r_dist, r_penalty = "HIGH", RIVER_HIGH_DISTANCE_M, 3.0
-                elif prep_river_750 and prep_river_750.intersects(edge_geometry):
-                    r_status, r_dist, r_penalty = "MODERATE", RIVER_MODERATE_DISTANCE_M, 1.0
-                else:
-                    r_status, r_dist, r_penalty = "LOW", RIVER_MODERATE_DISTANCE_M + 1.0, 0.0
-
-                risk_multiplier = 1.0 + f_penalty + r_penalty
+                risk_multiplier = 1.0 + flood["penalty"] + river["penalty"]
                 weighted_cost = distance_km * risk_multiplier
 
                 graph.add_edge(
@@ -275,10 +247,10 @@ def build_graph(avoidance_mode: str = DEFAULT_AVOIDANCE_MODE) -> nx.Graph:
                     p2,
                     distance_km=distance_km,
                     weighted_cost=weighted_cost,
-                    flood_status=f_status,
-                    flood_distance_m=f_dist,
-                    river_status=r_status,
-                    river_distance_m=r_dist,
+                    flood_status=flood["status"],
+                    flood_distance_m=flood["distance_m"],
+                    river_status=river["status"],
+                    river_distance_m=river["distance_m"],
                     geometry=edge_geometry,
                 )
 
@@ -291,7 +263,7 @@ def build_graph(avoidance_mode: str = DEFAULT_AVOIDANCE_MODE) -> nx.Graph:
 
 
 # ============================================================
-# SHARED GRAPH CACHING
+# SHARED GRAPH CACHING (MEMORY + DISK PICKLE)
 # ============================================================
 
 _SHARED_GRAPHS: Dict[str, nx.Graph] = {}
@@ -299,12 +271,26 @@ _GRAPH_LOCK = threading.Lock()
 
 
 def get_shared_routing_graph(avoidance_mode: str = DEFAULT_AVOIDANCE_MODE) -> nx.Graph:
-    """Thread-safe cached shared routing graph for the specified mode."""
+    """Thread-safe cached shared routing graph with fast disk pickle persistence."""
     mode_key = avoidance_mode.upper()
     if mode_key not in _SHARED_GRAPHS:
         with _GRAPH_LOCK:
             if mode_key not in _SHARED_GRAPHS:
-                _SHARED_GRAPHS[mode_key] = build_graph(avoidance_mode=mode_key)
+                cache_file = OUTPUT_DIR / f"graph_cache_{mode_key.lower()}.pkl"
+                if cache_file.exists():
+                    try:
+                        with open(cache_file, "rb") as f:
+                            _SHARED_GRAPHS[mode_key] = pickle.load(f)
+                        return _SHARED_GRAPHS[mode_key]
+                    except Exception:
+                        pass
+                g = build_graph(avoidance_mode=mode_key)
+                _SHARED_GRAPHS[mode_key] = g
+                try:
+                    with open(cache_file, "wb") as f:
+                        pickle.dump(g, f, protocol=pickle.HIGHEST_PROTOCOL)
+                except Exception:
+                    pass
     return _SHARED_GRAPHS[mode_key]
 
 
